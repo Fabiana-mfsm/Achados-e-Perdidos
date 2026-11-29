@@ -1,22 +1,5 @@
-// =====================================================================
-// app.js — front-end do Achados & Perdidos (fetch + DOM)
-//
-// Fluxo geral:
-//   1. A página carrega categorias, locais, itens e estatísticas da API.
-//   2. O formulário da esquerda cadastra/edita itens (POST / PUT).
-//   3. O botão "Gerenciar Categorias e Locais" abre a GAVETA LATERAL,
-//      onde ficam as listas (abas). Criar/Editar/Excluir abrem um MODAL
-//      centralizado por cima da gaveta.
-//   4. Tudo que muda no banco atualiza na hora: lista da gaveta, selects
-//      do formulário, filtro do mural, cards e estatísticas.
-//
-// SEGURANÇA (XSS): nenhum dado vindo da API é inserido via innerHTML.
-// Os elementos são criados com document.createElement e o texto entra
-// por textContent / Option, que tratam tudo como TEXTO, nunca como HTML.
-// =====================================================================
 const API = "/api";
 
-// ---------- Referências aos elementos da página ----------
 // Formulário principal (item)
 const formItem = document.getElementById("form-item");
 const inputId = document.getElementById("item-id");
@@ -67,7 +50,7 @@ const modalErro = document.getElementById("modal-erro");
 const btnModalSalvar = document.getElementById("btn-modal-salvar");
 const btnModalExcluir = document.getElementById("btn-modal-excluir");
 
-// ---------- Estado em memória ----------
+// Estado em memória
 const estado = {
   categorias: [], // última lista recebida da API
   locais: []
@@ -79,7 +62,7 @@ let focoAntesDaGaveta = null;
 let focoAntesDoModal = null;
 let timeoutAviso = null;
 
-// ---------- Utilitários ----------
+//  Utilitários 
 
 // Cria um elemento de forma segura. "texto" entra via textContent.
 function criar(tag, { classe, texto, attrs, dataset } = {}, filhos = []) {
@@ -156,7 +139,7 @@ function preencherSelect(select, lista, selecionado, textoPlaceholder, textoVazi
   if (!achou) placeholder.selected = true;
 }
 
-// ---------- Categorias e Locais: carregamento e renderização ----------
+// Categorias e Locais: carregamento e renderização
 
 // Busca categorias e locais na API e atualiza TUDO que depende deles:
 // selects do formulário, filtro do mural e as listas da gaveta.
@@ -212,7 +195,7 @@ async function atualizarMuralEEstatisticas() {
   await Promise.all([carregarItens(), atualizarEstatisticas()]);
 }
 
-// ---------- Estatísticas e mural ----------
+// Estatísticas e mural 
 
 async function atualizarEstatisticas() {
   try {
@@ -222,7 +205,7 @@ async function atualizarEstatisticas() {
     statPerdidos.textContent = todos.filter((i) => i.status === "perdido").length;
     statDevolvidos.textContent = todos.filter((i) => i.status === "devolvido").length;
   } catch {
-    /* estatísticas são secundárias: se falharem, o mural continua funcionando */
+
   }
 }
 
@@ -286,7 +269,7 @@ async function carregarItens() {
   mural.replaceChildren(...itens.map(criarCardItem));
 }
 
-// ---------- Ações sobre itens ----------
+// Ações sobre itens 
 
 async function prepararEdicao(id) {
   try {
@@ -339,9 +322,6 @@ function resetarFormulario() {
   return carregarCategoriasELocais("", "");
 }
 
-// =====================================================================
-// GAVETA LATERAL (z-index 50)
-// =====================================================================
 
 function atualizarTravaDeRolagem() {
   document.body.classList.toggle("sem-rolagem", gavetaAberta() || modalAberto());
@@ -376,9 +356,6 @@ function trocarAba(nomeAba) {
   }
 }
 
-// =====================================================================
-// MODAL CENTRALIZADO (z-index 60): criar / editar / confirmar exclusão
-// =====================================================================
 
 function mostrarErroModal(mensagem) {
   modalErro.textContent = mensagem;
@@ -523,7 +500,7 @@ function prenderFoco(evento, container) {
   }
 }
 
-// ---------- Eventos ----------
+// Eventos 
 
 // Delegação de eventos no mural: um único "ouvinte" trata todos os botões.
 mural.addEventListener("click", (e) => {
@@ -566,7 +543,7 @@ btnCancelar.addEventListener("click", resetarFormulario);
 filtroStatus.addEventListener("change", carregarItens);
 filtroCategoria.addEventListener("change", carregarItens);
 
-// --- Gaveta ---
+//  Gaveta 
 btnAbrirGaveta.addEventListener("click", abrirGaveta);
 btnFecharGaveta.addEventListener("click", fecharGaveta);
 
@@ -590,7 +567,7 @@ gaveta.addEventListener("click", (e) => {
   if (registro) abrirModal(tipo, acao, registro); // acao já é "editar" ou "excluir"
 });
 
-// --- Modal ---
+//  Modal 
 formModal.addEventListener("submit", (e) => {
   e.preventDefault();
   salvarModal();
@@ -602,7 +579,7 @@ modalOverlay.addEventListener("click", (e) => {
   if (e.target === modalOverlay || e.target.closest("[data-fechar-modal]")) fecharModal();
 });
 
-// --- Teclado: ESC fecha primeiro o modal, depois a gaveta; Tab fica preso ---
+//  Teclado: ESC fecha primeiro o modal, depois a gaveta; Tab fica preso 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (modalAberto()) fecharModal();
@@ -615,7 +592,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ---------- Inicialização ----------
+//  Inicialização 
 carregarCategoriasELocais("", "")
   .then(atualizarMuralEEstatisticas)
   .catch((erro) => mostrarFeedback(erro.message || "Erro ao inicializar o mural.", "erro"));
