@@ -1,8 +1,3 @@
-// =====================================================================
-// server.js — API do "Achados & Perdidos do Campus"
-// Stack: Node.js + Express + MongoDB Atlas (via Mongoose)
-// =====================================================================
-
 // Carrega as variáveis do arquivo .env (PORT, MONGODB_URI) para process.env.
 // Assim as credenciais do banco NUNCA ficam escritas no código.
 import "dotenv/config";
@@ -27,9 +22,8 @@ const PORT = process.env.PORT || 3000;
 // de outro diretório.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// ---------------------------------------------------------------------
 // MIDDLEWARES (rodam antes das rotas, em toda requisição)
-// ---------------------------------------------------------------------
+
 app.use(cors()); // permite que outros domínios chamem a API
 app.use(express.json()); // converte o corpo (body) JSON em req.body
 // No Express 5, se a requisição chegar SEM corpo, req.body fica "undefined" e
@@ -41,9 +35,7 @@ app.use((req, res, next) => {
 });
 app.use(express.static(path.join(__dirname, "public"))); // serve o front-end (pasta public/)
 
-// ---------------------------------------------------------------------
 // FUNÇÕES AUXILIARES
-// ---------------------------------------------------------------------
 
 // Verifica se um texto tem formato de ObjectId do MongoDB.
 // Evita erro do Mongoose ao buscar por IDs malformados.
@@ -73,9 +65,7 @@ function tratarErro(res, erro, mensagemPadrao, mensagemDuplicado) {
   return res.status(500).json({ erro: mensagemPadrao });
 }
 
-// =====================================================================
 // ROTAS DE CATEGORIAS  (/api/categorias)
-// =====================================================================
 
 // GET /api/categorias -> lista todas, em ordem alfabética.
 app.get("/api/categorias", async (req, res) => {
@@ -155,9 +145,7 @@ app.delete("/api/categorias/:id", async (req, res) => {
   }
 });
 
-// =====================================================================
 // ROTAS DE LOCAIS  (/api/locais)
-// =====================================================================
 
 // GET /api/locais -> lista todos, em ordem alfabética.
 app.get("/api/locais", async (req, res) => {
@@ -244,9 +232,7 @@ app.delete("/api/locais/:id", async (req, res) => {
   }
 });
 
-// =====================================================================
 // ROTAS DE ITENS  (/api/itens)
-// =====================================================================
 
 // Confere se a categoria e o local informados realmente existem no banco.
 // Retorna { valido: true } ou { valido: false, status, erro }.
@@ -477,10 +463,9 @@ app.use((erro, req, res, next) => {
   res.status(500).json({ erro: "Erro interno do servidor." });
 });
 
-// ---------------------------------------------------------------------
 // INICIALIZAÇÃO: primeiro conecta ao MongoDB; só depois sobe o servidor.
 // Se a conexão falhar, conectarBanco() encerra o processo.
-// ---------------------------------------------------------------------
+
 conectarBanco().then(() => {
   app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
