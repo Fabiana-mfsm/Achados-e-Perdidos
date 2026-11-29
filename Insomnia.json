@@ -1,0 +1,650 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: achados e perdidos
+meta:
+  id: wrk_83d22e4cae264faaa1c41fd278737eb1
+  created: 1795383227462
+  modified: 1795383227462
+  description: ""
+collection:
+  - name: Categorias
+    meta:
+      id: fld_2e9f0df0b0ab407d9ea0bdb2c41a5759
+      created: 1795207578910
+      modified: 1795207578910
+      sortKey: -1795207578910
+      description: ""
+    children:
+      - url: http://localhost:3000/api/categorias
+        name: Listar categorias
+        meta:
+          id: req_4e0874ec0d64400197350bf671256e8b
+          created: 1795207578911
+          modified: 1795207578911
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578911
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias/6b0b69fba39fdb7098829904
+        name: Buscar categoria por id
+        meta:
+          id: req_c26ca9591b1f4e6e94a8ce9fb02ee0d3
+          created: 1795207578912
+          modified: 1795982229298
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578912
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias
+        name: Criar categoria
+        meta:
+          id: req_524e11c5d7f142a79726436a34451edf
+          created: 1795207578913
+          modified: 1795982252992
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578913
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"nome":"Animais"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias
+        name: ERRO 400 - categoria sem nome
+        meta:
+          id: req_9c7d73628c3e4b0b913b06546b07b66a
+          created: 1795207578914
+          modified: 1795207578914
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578914
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"nome":""}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias
+        name: ERRO 409 - categoria duplicada
+        meta:
+          id: req_2c391e56e86e4e48b18a1cd9afec8dd2
+          created: 1795207578915
+          modified: 1795393473498
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578915
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"nome":"eletronicos"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias/6b0c83b1e438e154478e82d3
+        name: Atualizar categoria
+        meta:
+          id: req_2fcdadf0de54469d8a1e2a00efa97bfe
+          created: 1795207578916
+          modified: 1795982310661
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578916
+        method: PUT
+        body:
+          mimeType: application/json
+          text: '{"nome":"Animais de apoio emocional"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias/000000000000000000000000
+        name: ERRO 404 - categoria inexistente
+        meta:
+          id: req_62522defcf914958afcea3c6cb721ee4
+          created: 1795207578917
+          modified: 1795207578917
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578917
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/categorias/6b0b69fba39fdb7098829904
+        name: Excluir categoria (409 se tiver itens)
+        meta:
+          id: req_f23c92c770304206852960ce909001cc
+          created: 1795207578918
+          modified: 1795982471001
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578918
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Locais
+    meta:
+      id: fld_ac010641bd684741bf9685cb53843351
+      created: 1795207578919
+      modified: 1795207578919
+      sortKey: -1795207578919
+      description: ""
+    children:
+      - url: http://localhost:3000/api/locais
+        name: Listar locais
+        meta:
+          id: req_cede4afb51764fb99e143ce32a64078c
+          created: 1795207578920
+          modified: 1795982175189
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578920
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/locais/6b00b413bca72676e418cd74
+        name: Buscar local por id
+        meta:
+          id: req_1e08445ff99f46f0aef6f1bf06c3655f
+          created: 1795207578921
+          modified: 1795393338755
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578921
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/locais
+        name: Criar local
+        meta:
+          id: req_a8a89b0761254e2c8baeac7de02ce1c8
+          created: 1795207578922
+          modified: 1795981803030
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578922
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {"nome":"Quartinho da bagunça",
+             "referencia":"térreo"}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/locais
+        name: ERRO 400 - local sem nome
+        meta:
+          id: req_6e5ede85ac6d479896f5567feeb86a7f
+          created: 1795207578923
+          modified: 1795207578923
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578923
+        method: POST
+        body:
+          mimeType: application/json
+          text: "{}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/locais/6b0b688da39fdb70988298fe
+        name: Atualizar local
+        meta:
+          id: req_1286c923741f46c1b88e73b1f3eae55d
+          created: 1795207578924
+          modified: 1795981906374
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578924
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {"nome":"Módulo 1",
+             "referencia":"2º andar"}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/locais/6b0b688da39fdb70988298fe
+        name: Excluir local (409 se tiver itens)
+        meta:
+          id: req_65be20b9f90540c4842ac0eaa59a4787
+          created: 1795207578925
+          modified: 1795982182725
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578925
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Itens
+    meta:
+      id: fld_c851e31aa9024f1082a7d4d66010a698
+      created: 1795207578926
+      modified: 1795207578926
+      sortKey: -1795207578926
+      description: ""
+    children:
+      - url: http://localhost:3000/api/itens
+        name: Listar itens
+        meta:
+          id: req_90165ecf8988448db4aae75a1f77eeb4
+          created: 1795207578927
+          modified: 1795207578927
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578927
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens?status=perdido&categoria=6b0b69fba39fdb7098829904
+        name: Filtrar itens (status + categoria) - Perdido
+        meta:
+          id: req_ced1ff60766b43488ab97e3d5df1de94
+          created: 1795207578928
+          modified: 1795981035336
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578928
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens?status=banana
+        name: ERRO 400 - status de filtro inválido
+        meta:
+          id: req_b4c173cdd7b44e0ab2aed44b9b2178d7
+          created: 1795207578929
+          modified: 1795563647675
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578929
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens/6b0c7d44e438e154478e82d1
+        name: Buscar item por id
+        meta:
+          id: req_719d9bcbb5c1445bb9248f74f85c18f1
+          created: 1795207578930
+          modified: 1795981210128
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578930
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens
+        name: Criar item
+        meta:
+          id: req_0fc21d4c523641fc8a18bc004c857b27
+          created: 1795207578931
+          modified: 1795981332599
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578931
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"descricao":"Garrafa prata",
+            	"categoria":"6b00b2e3bca72676e418cd6e",
+            	"local":"6b00b3d7bca72676e418cd72",
+            	"detalheLocal":"sla o que colocar aqui",
+            	"status":"perdido"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens
+        name: ERRO 400 - item sem campos obrigatórios
+        meta:
+          id: req_d64d0011e8af4e99aacb9d40a2fbceaf
+          created: 1795207578932
+          modified: 1795981280669
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578932
+        method: POST
+        body:
+          mimeType: application/json
+          text: "{}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens
+        name: ERRO 404 - categoria inexistente no item
+        meta:
+          id: req_3580126d69464edfacf4a4d23d8daeae
+          created: 1795207578933
+          modified: 1795981367591
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578933
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"descricao":"Teste",
+            	"categoria":"000000000000000000000000",
+            	"local":"6b00b3d7bca72676e418cd72"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens/6b0c7d32e438e154478e82d0
+        name: Editar item
+        meta:
+          id: req_e1423fce5b8d4f14a161635020abc2b4
+          created: 1795207578934
+          modified: 1795982430436
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578934
+        method: PUT
+        body:
+          mimeType: application/json
+          text: '{"status":"perdido"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens/6b0c7fc7e438e154478e82d2/devolver
+        name: Devolver item
+        meta:
+          id: req_08cf79fabbd5425b941165c436fef793
+          created: 1795207578935
+          modified: 1795981418714
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578935
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"retiradoPor":"Eu Mesma"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens/6b061ff5503ba492ab299d57/devolver
+        name: ERRO 409 - devolver de novo
+        meta:
+          id: req_ded2af2f1a584b6482c0c69bdde3bb7a
+          created: 1795207578936
+          modified: 1795981636994
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578936
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"retiradoPor":"Maria Souza"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens/6b061ff5503ba492ab299d57
+        name: ERRO 409 - editar item devolvido
+        meta:
+          id: req_9d66edaddfe544f0b01f6acdf2d97b25
+          created: 1795207578937
+          modified: 1795563773062
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578937
+        method: PUT
+        body:
+          mimeType: application/json
+          text: '{"descricao":"Tentando editar item devolvido"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens/6b0624ab503ba492ab299d5a
+        name: Excluir item
+        meta:
+          id: req_72d2ef33a9134c0da68d91335d88265e
+          created: 1795207578938
+          modified: 1795981640170
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578938
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens?status=devolvido&categoria=6b0b69fba39fdb7098829904
+        name: Filtrar itens (status + categoria) - Devolvido
+        meta:
+          id: req_0b5224ff5a6243f8abc4bd327dda7efa
+          created: 1795981003019
+          modified: 1795981167110
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578927.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/itens?status=encontrado&categoria=6b0b69fba39fdb7098829904
+        name: Filtrar itens (status + categoria) - Encontrado
+        meta:
+          id: req_b215a4d32f574d39b818566f6014e4a3
+          created: 1795981018119
+          modified: 1795981153820
+          isPrivate: false
+          description: ""
+          sortKey: -1795207578927.75
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_24a7e7a5a6bd4a339c9bbf7abd8c8ee3
+    created: 1795207578909
+    modified: 1795207578909
+environments:
+  name: Base Environment
+  meta:
+    id: env_eab894517cc84bd2896394d9778c9653
+    created: 1795207578909
+    modified: 1795207578909
+    isPrivate: false
