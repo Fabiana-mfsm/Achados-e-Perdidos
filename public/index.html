@@ -143,13 +143,10 @@
   </footer>
 
 
-  <!-- Aviso rápido: aparece por cima da gaveta (a faixa #feedback-banner fica atrás dela) -->
   <div id="toast" class="banner toast oculto" role="status" aria-live="polite"></div>
 
-  <!-- Fundo escuro da gaveta (z-index 40) -->
   <div id="backdrop" class="backdrop"></div>
 
-  <!-- GAVETA LATERAL (z-index 50): lista e navegação -->
   <aside id="gaveta" class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-titulo" aria-hidden="true">
     <div class="gaveta-header">
       <h2 id="gaveta-titulo">Gerenciar Categorias e Locais</h2>
@@ -174,12 +171,10 @@
     </div>
   </aside>
 
-  <!-- MODAL CENTRALIZADO (z-index 60): criar, editar e confirmar exclusão -->
   <div id="modal-overlay" class="modal-overlay oculto">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
       <h2 id="modal-titulo"></h2>
 
-      <!-- Modo criar / editar -->
       <form id="form-modal" novalidate>
         <div class="campo">
           <label for="modal-nome" id="modal-label-nome">Nome</label>
@@ -195,7 +190,6 @@
         </div>
       </form>
 
-      <!-- Modo confirmar exclusão -->
       <div id="modal-confirmar" class="oculto">
         <p id="modal-mensagem" class="modal-mensagem"></p>
         <p class="modal-aviso">Esta ação não pode ser desfeita.</p>
@@ -205,7 +199,6 @@
         </div>
       </div>
 
-      <!-- Mensagens de erro da API (ex.: 409 nome duplicado ou categoria com itens) -->
       <p id="modal-erro" class="modal-erro oculto" role="alert"></p>
     </div>
   </div>
