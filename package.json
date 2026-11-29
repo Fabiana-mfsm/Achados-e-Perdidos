@@ -1,0 +1,20 @@
+{
+  "name": "achados-e-perdidos",
+  "version": "1.0.0",
+  "description": "API REST + interface web para registrar objetos perdidos e encontrados no campus (Node.js, Express e MongoDB Atlas).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.12.3"
+  }
+}
