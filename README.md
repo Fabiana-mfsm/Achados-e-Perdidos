@@ -4,16 +4,14 @@
 
 **Disciplina:** Desenvolvimento de API's — 4º semestre, Sistemas de Informação (noturno)
 **Instituição:** Centro Universitário de Excelência (UNEX)
-**Atividade:** OAT2 – Parte B – 2026.2 · **Projeto escolhido:** Projeto 2 — *Achados & Perdidos do Campus*
-**Docente:** Ramon da Paixão Muricy · **Apresentação:** 30/11/2026
 
-**Integrantes do trio:**
+**Integrantes:**
 
 | Nome | Responsabilidade principal |
 |------|----------------------------|
-| _Nome do integrante 1_ | _ex.: back-end (rotas e regras de negócio)_ |
-| _Nome do integrante 2_ | _ex.: banco de dados e deploy_ |
-| _Nome do integrante 3_ | _ex.: front-end (HTML/CSS/JS)_ |
+| _Diná Borges Azevedo_ |
+| _Maria Fabiana Silva Martins_ | 
+| _Nome do integrante 3_ |
 
 ---
 
