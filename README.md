@@ -31,10 +31,8 @@
 13. [Interface web (front-end)](#13-interface-web-front-end)
 14. [Segurança](#14-segurança)
 15. [Como testar a API](#15-como-testar-a-api)
-16. [Roteiro de demonstração](#16-roteiro-de-demonstração-apresentação)
-17. [Publicação (deploy) — diferencial](#17-publicação-deploy--diferencial)
-18. [Solução de problemas](#18-solução-de-problemas)
-19. [Checklist dos requisitos da atividade](#19-checklist-dos-requisitos-da-atividade)
+16. [Publicação (deploy) — diferencial](#16-publicação-deploy--diferencial)
+17. [Solução de problemas](#17-solução-de-problemas)
 
 ---
 
@@ -603,29 +601,6 @@ Importe as rotas da [tabela de endpoints](#11-documentação-da-api-endpoints) u
 
 ---
 
-## 16. Roteiro de demonstração (apresentação)
-
-Sugestão de fluxo para os 10–15 minutos:
-
-1. **Apresentar o projeto** (1 min): objetivo e tecnologias.
-2. **Fluxo completo pela interface** (4 min)
-   - Abrir **Gerenciar Categorias e Locais** → criar uma categoria e um local pelo modal.
-   - Cadastrar um item no formulário.
-   - Abrir o **painel do MongoDB Atlas** e mostrar o documento gravado.
-   - **Editar** o item e **excluí-lo**, mostrando a mudança no Atlas.
-   - Devolver um item e mostrar `retiradoPor` / `dataDevolucao`.
-3. **Persistência** (1 min): reiniciar o servidor e mostrar que os dados continuam.
-4. **API em ferramenta de testes** (3 min): rodar `requests.http` e mostrar pelo menos um erro tratado:
-   - **409** ao excluir categoria com itens vinculados;
-   - **409** ao devolver/editar item já devolvido;
-   - **400/404** com dados ou ID inválidos.
-5. **Código** (2 min): mostrar o `server.js` comentado e a estrutura de pastas.
-6. **Diferencial** (1 min): link público da API publicada, se houver.
-
-> Cada integrante deve saber explicar qualquer parte do código — vale ensaiar trocando quem explica cada etapa.
-
----
-
 ## 17. Publicação (deploy) — diferencial
 
 Exemplo com o [Render](https://render.com) (plano gratuito):
@@ -657,32 +632,4 @@ Exemplo com o [Render](https://render.com) (plano gratuito):
 | Selects aparecem pedindo “Cadastre…” | Ainda não há categorias/locais | Use **Gerenciar Categorias e Locais** |
 | `409` ao excluir categoria/local | Existem itens vinculados | Exclua ou edite os itens antes (comportamento esperado) |
 
----
-
-## 19. Checklist dos requisitos da atividade
-
-| Requisito do professor | Atendido | Onde |
-|------------------------|:--------:|------|
-| Servidor Node.js com Express | ✅ | `server.js` |
-| Arquitetura REST e verbos GET, POST, PUT/PATCH, DELETE | ✅ | [Seção 11](#11-documentação-da-api-endpoints) |
-| Mínimo de 2 recursos relacionados, com CRUD completo | ✅ | Categorias, Locais e Itens (Item referencia os outros dois) |
-| Rota com parâmetro de rota (`/api/recurso/:id`) | ✅ | `/api/itens/:id`, `/api/categorias/:id`, `/api/locais/:id` |
-| Rota com filtro por query string | ✅ | `/api/itens?status=encontrado&categoria=id` |
-| Validação do body e status 200, 201, 204, 400, 404, 409, 500 | ✅ | [Seções 10 e 12](#10-regras-de-negócio-e-validações) |
-| `PATCH /api/itens/:id/devolver` (quem retirou + data) | ✅ | `server.js` |
-| Regra: item devolvido não pode ser editado nem devolvido de novo (409) | ✅ | `PUT` e `PATCH` de itens |
-| Regra: categoria com itens não pode ser excluída (409) | ✅ | `DELETE /api/categorias/:id` |
-| Banco de dados real em produção (nuvem) | ✅ | MongoDB Atlas |
-| Dados persistem após reiniciar o servidor | ✅ | [Seção 8](#8-banco-de-dados-mongodb-atlas) |
-| Interface com `fetch` e DOM (exibir, cadastrar, editar, excluir) | ✅ | `public/js/app.js` |
-| Mural em cards, filtros por categoria e status, formulário | ✅ | `public/index.html` |
-| Mobile first (`@media (min-width)`) | ✅ | `public/css/style.css` |
-| Uso seguro do DOM (sem `innerHTML` com dados) | ✅ | [Seção 15](#15-segurança) |
-| Comentários no `server.js` e nas rotas | ✅ | `server.js` |
-| Credenciais em `.env` + `.gitignore` + `.env.example` | ✅ | [Seção 7](#7-variáveis-de-ambiente) |
-| Sem arquivos do sistema no repositório (`desktop.ini`) | ✅ | `.gitignore` |
-| `README.md` com instalação, descrição e tabela de endpoints | ✅ | Este arquivo |
-| Código no GitHub | ⬜ | Enviar o link ao professor até 30/11/2026 |
-| Teste das rotas em ferramenta (Postman/Insomnia/.http) | ✅ | `requests.http` |
-| Diferencial: publicação em hospedagem | ⬜ opcional | [Seção 18](#18-publicação-deploy--diferencial) |
 
