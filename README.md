@@ -31,7 +31,7 @@
 13. [Interface web (front-end)](#13-interface-web-front-end)
 14. [Segurança](#14-segurança)
 15. [Como testar a API](#15-como-testar-a-api)
-16. [Solução de problemas](#17-solução-de-problemas)
+16. [Solução de problemas](#16-solução-de-problemas)
 
 ---
 
