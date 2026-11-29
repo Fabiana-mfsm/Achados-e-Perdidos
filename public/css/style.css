@@ -496,13 +496,12 @@ textarea:focus {
     grid-template-columns: 350px 1fr;
   }
 
-  /* O formulário acompanha a rolagem do mural (sem rolagem extra) */
   .sidebar-col {
     position: sticky;
     top: 1rem;
   }
 }
-/* ===== Listas de categorias e locais (editar / excluir) ===== */
+
 .lista-aux {
   list-style: none;
   display: flex;
@@ -542,9 +541,7 @@ textarea:focus {
   padding: 0.3rem 0.55rem;
 }
 
-/* =====================================================================
-   BOTÃO DO CABEÇALHO (discreto, mesma paleta)
-   ===================================================================== */
+
 .btn-header {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
@@ -561,11 +558,9 @@ textarea:focus {
   outline: none;
 }
 
-/* =====================================================================
-   CAMADAS (z-index): backdrop 40 < gaveta 50 < modal 60 < toast 70
-   ===================================================================== */
+
 .sem-rolagem {
-  overflow: hidden; /* trava a rolagem da página enquanto há gaveta/modal */
+  overflow: hidden; 
 }
 
 .backdrop {
@@ -584,7 +579,7 @@ textarea:focus {
   transition: opacity 0.25s ease;
 }
 
-/* ---------- Gaveta lateral (mobile first: 100% da largura) ---------- */
+
 .gaveta {
   position: fixed;
   top: 0;
@@ -643,7 +638,7 @@ textarea:focus {
   outline: none;
 }
 
-/* ---------- Abas (Categorias | Locais) ---------- */
+
 .abas {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -674,7 +669,6 @@ textarea:focus {
   outline-offset: -2px;
 }
 
-/* ---------- Corpo da gaveta: só a lista rola ---------- */
 .gaveta-corpo {
   flex: 1;
   min-height: 0;
@@ -703,7 +697,6 @@ textarea:focus {
   padding-right: 0.15rem;
 }
 
-/* ---------- Modal centralizado (por cima da gaveta) ---------- */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -776,7 +769,7 @@ textarea:focus {
   to   { opacity: 1; transform: none; }
 }
 
-/* ---------- Aviso rápido (aparece sobre a gaveta) ---------- */
+
 .toast {
   position: fixed;
   left: 50%;
@@ -788,10 +781,10 @@ textarea:focus {
   box-shadow: 0 10px 28px rgba(11, 37, 69, 0.28);
 }
 
-/* ---------- Telas maiores ---------- */
+
 @media (min-width: 640px) {
   .gaveta {
-    width: 400px; /* entre 380px e 420px, como pedido */
+    width: 400px; 
   }
 }
 
