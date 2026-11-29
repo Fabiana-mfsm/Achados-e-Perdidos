@@ -7,11 +7,10 @@
 
 **Integrantes:**
 
-| Nome | Responsabilidade principal |
-|------|----------------------------|
+| Nome | 
+|------|
 | _Diná Borges Azevedo_ |
 | _Maria Fabiana Silva Martins_ | 
-| _Nome do integrante 3_ |
 
 ---
 
