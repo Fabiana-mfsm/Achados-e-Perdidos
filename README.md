@@ -31,8 +31,7 @@
 13. [Interface web (front-end)](#13-interface-web-front-end)
 14. [Segurança](#14-segurança)
 15. [Como testar a API](#15-como-testar-a-api)
-16. [Publicação (deploy) — diferencial](#16-publicação-deploy--diferencial)
-17. [Solução de problemas](#17-solução-de-problemas)
+16. [Solução de problemas](#17-solução-de-problemas)
 
 ---
 
@@ -601,24 +600,7 @@ Importe as rotas da [tabela de endpoints](#11-documentação-da-api-endpoints) u
 
 ---
 
-## 17. Publicação (deploy) — diferencial
-
-Exemplo com o [Render](https://render.com) (plano gratuito):
-
-1. Envie o projeto para o GitHub (sem `.env` e sem `node_modules`).
-2. No Render: **New → Web Service** e conecte o repositório.
-3. Configure:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-4. Em **Environment**, cadastre `MONGODB_URI` com a mesma string do `.env`.
-5. No Atlas, mantenha o **Network Access** liberado (`0.0.0.0/0`).
-6. Aguarde o deploy e acesse o link público gerado (o front-end e a API ficam no mesmo endereço, pois o Express serve a pasta `public/`).
-
-> No plano gratuito o serviço “dorme” após inatividade; a primeira requisição pode demorar alguns segundos.
-
----
-
-## 18. Solução de problemas
+## 16. Solução de problemas
 
 | Sintoma | Causa provável | Solução |
 |---------|----------------|---------|
