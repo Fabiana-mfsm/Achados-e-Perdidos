@@ -24,18 +24,17 @@
 6. [Instalação e execução](#6-instalação-e-execução)
 7. [Variáveis de ambiente](#7-variáveis-de-ambiente)
 8. [Banco de dados (MongoDB Atlas)](#8-banco-de-dados-mongodb-atlas)
-9. [Modelagem dos dados](#9-modelagem-dos-dados)
-10. [Regras de negócio e validações](#10-regras-de-negócio-e-validações)
-11. [Documentação da API (endpoints)](#11-documentação-da-api-endpoints)
-12. [Códigos de status HTTP](#12-códigos-de-status-http)
-13. [Como o `server.js` funciona](#13-como-o-serverjs-funciona)
-14. [Interface web (front-end)](#14-interface-web-front-end)
-15. [Segurança](#15-segurança)
-16. [Como testar a API](#16-como-testar-a-api)
-17. [Roteiro de demonstração](#17-roteiro-de-demonstração-apresentação)
-18. [Publicação (deploy) — diferencial](#18-publicação-deploy--diferencial)
-19. [Solução de problemas](#19-solução-de-problemas)
-20. [Checklist dos requisitos da atividade](#20-checklist-dos-requisitos-da-atividade)
+9. [Regras de negócio e validações](#10-regras-de-negócio-e-validações)
+10. [Documentação da API (endpoints)](#11-documentação-da-api-endpoints)
+11. [Códigos de status HTTP](#12-códigos-de-status-http)
+12. [Como o `server.js` funciona](#13-como-o-serverjs-funciona)
+13. [Interface web (front-end)](#14-interface-web-front-end)
+14. [Segurança](#15-segurança)
+15. [Como testar a API](#16-como-testar-a-api)
+16. [Roteiro de demonstração](#17-roteiro-de-demonstração-apresentação)
+17. [Publicação (deploy) — diferencial](#18-publicação-deploy--diferencial)
+18. [Solução de problemas](#19-solução-de-problemas)
+19. [Checklist dos requisitos da atividade](#20-checklist-dos-requisitos-da-atividade)
 
 ---
 
@@ -206,7 +205,7 @@ Passo a passo para criar o banco em produção:
 ---
 
 
-## 10. Regras de negócio e validações
+## 9. Regras de negócio e validações
 
 ### Regras exigidas pelo professor
 
@@ -237,7 +236,7 @@ Passo a passo para criar o banco em produção:
 
 ---
 
-## 11. Documentação da API (endpoints)
+## 10. Documentação da API (endpoints)
 
 **URL base:** `http://localhost:3000/api` · **Formato:** JSON (`Content-Type: application/json`)
 
@@ -264,7 +263,7 @@ Passo a passo para criar o banco em produção:
 | PATCH | `/api/itens/:id/devolver` | Registra a devolução (409 se já devolvido) | 200 |
 | DELETE | `/api/itens/:id` | Exclui item | 204 |
 
-### 11.1 Categorias
+### 10.1 Categorias
 
 #### `GET /api/categorias`
 Lista todas as categorias em ordem alfabética.
@@ -313,7 +312,7 @@ Lista todas as categorias em ordem alfabética.
 { "erro": "Não é possível excluir esta categoria pois existem itens vinculados a ela." }
 ```
 
-### 11.2 Locais
+### 10.2 Locais
 
 #### `GET /api/locais`
 **Resposta 200**
@@ -351,7 +350,7 @@ Lista todas as categorias em ordem alfabética.
 { "erro": "Não é possível excluir este local pois existem itens vinculados a ele." }
 ```
 
-### 11.3 Itens
+### 10.3 Itens
 
 #### `GET /api/itens`
 Lista os itens, **mais recentes primeiro**. Aceita **filtros por query string** (combináveis):
@@ -448,7 +447,7 @@ Registra a devolução: muda o status para `devolvido`, grava `retiradoPor` e `d
 #### `DELETE /api/itens/:id`
 **Resposta 204** — sem corpo. **Erros:** `400` · `404` `{ "erro": "Item não encontrado." }`
 
-### 11.4 Rotas inexistentes
+### 10.4 Rotas inexistentes
 
 Qualquer caminho `/api/...` que não exista responde **404**:
 ```json
@@ -457,7 +456,7 @@ Qualquer caminho `/api/...` que não exista responde **404**:
 
 ---
 
-## 12. Códigos de status HTTP
+## 11. Códigos de status HTTP
 
 | Código | Significado | Quando é usado neste projeto |
 |:------:|-------------|------------------------------|
@@ -473,7 +472,7 @@ Todas as respostas de erro seguem o padrão `{ "erro": "mensagem" }` (e, em erro
 
 ---
 
-## 13. Como o `server.js` funciona
+## 12. Como o `server.js` funciona
 
 O arquivo é totalmente comentado. Visão geral, de cima para baixo:
 
@@ -500,7 +499,7 @@ Cada rota segue o mesmo padrão: **validar entrada → consultar/gravar no banco
 
 ---
 
-## 14. Interface web (front-end)
+## 13. Interface web (front-end)
 
 ### Estrutura da página (`public/index.html`)
 
@@ -560,7 +559,7 @@ A interface usa **delegação de eventos**: um único ouvinte por área (mural e
 
 ---
 
-## 15. Segurança
+## 14. Segurança
 
 | Cuidado | Como foi tratado |
 |---------|------------------|
@@ -576,7 +575,7 @@ A interface usa **delegação de eventos**: um único ouvinte por área (mural e
 
 ---
 
-## 16. Como testar a API
+## 15. Como testar a API
 
 ### Opção 1 — arquivo `requests.http` (recomendado)
 1. Instale a extensão **REST Client** no VS Code.
@@ -604,7 +603,7 @@ Importe as rotas da [tabela de endpoints](#11-documentação-da-api-endpoints) u
 
 ---
 
-## 17. Roteiro de demonstração (apresentação)
+## 16. Roteiro de demonstração (apresentação)
 
 Sugestão de fluxo para os 10–15 minutos:
 
@@ -627,7 +626,7 @@ Sugestão de fluxo para os 10–15 minutos:
 
 ---
 
-## 18. Publicação (deploy) — diferencial
+## 17. Publicação (deploy) — diferencial
 
 Exemplo com o [Render](https://render.com) (plano gratuito):
 
@@ -644,7 +643,7 @@ Exemplo com o [Render](https://render.com) (plano gratuito):
 
 ---
 
-## 19. Solução de problemas
+## 18. Solução de problemas
 
 | Sintoma | Causa provável | Solução |
 |---------|----------------|---------|
@@ -660,7 +659,7 @@ Exemplo com o [Render](https://render.com) (plano gratuito):
 
 ---
 
-## 20. Checklist dos requisitos da atividade
+## 19. Checklist dos requisitos da atividade
 
 | Requisito do professor | Atendido | Onde |
 |------------------------|:--------:|------|
@@ -687,10 +686,3 @@ Exemplo com o [Render](https://render.com) (plano gratuito):
 | Teste das rotas em ferramenta (Postman/Insomnia/.http) | ✅ | `requests.http` |
 | Diferencial: publicação em hospedagem | ⬜ opcional | [Seção 18](#18-publicação-deploy--diferencial) |
 
----
-
-## 👥 Autores
-
-Projeto desenvolvido pelo trio na disciplina **Desenvolvimento de API's** — UNEX, 2026.2.
-
-_Substitua a tabela de integrantes no início deste arquivo pelos nomes reais do grupo._
