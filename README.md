@@ -39,7 +39,7 @@
 
 Dentro de um campus universitário é comum alguém esquecer uma garrafa na cantina, um crachá na sala de aula ou um carregador na biblioteca. Hoje isso costuma ser resolvido com grupos de mensagens ou cartazes, o que dificulta a devolução.
 
-O **Achados & Perdidos do Campus** é um *mural digital*: qualquer pessoa pode cadastrar um objeto que **encontrou** ou que **perdeu**, informando a categoria (eletrônicos, documentos, roupas…), o local do campus (bloco, sala, cantina…) e detalhes de onde ele ficou. Quando o dono aparece, o item é marcado como **devolvido**, registrando **quem retirou** e **quando**.
+O **Achados & Perdidos do Campus** é um *mural digital*: qualquer pessoa pode se dirigir ao local indicado para cadastrar um objeto que **encontrou** ou que **perdeu**, informando a categoria (eletrônicos, documentos, roupas…), o local do campus (bloco, sala, cantina…) e detalhes de onde ele ficou. Quando o dono aparece, o item é marcado como **devolvido**, registrando **quem retirou** e **quando**.
 
 O sistema é composto por:
 
